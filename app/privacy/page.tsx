@@ -90,7 +90,19 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2>4. 你的選擇</h2>
+          <h2>4. 網站流量分析</h2>
+          <p className="mt-3">
+            本網站使用 Vercel Web Analytics 統計頁面瀏覽次數、來源網站、裝置與國家等匿名的整體數據，用來了解網站使用情況並改善服務。
+            這項服務不使用 Cookie，也不會記錄你在履歷或面試中填寫的內容。詳細說明請參考
+            <a href="https://vercel.com/docs/analytics/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-accent underline underline-offset-4">
+              Vercel Web Analytics 隱私說明
+            </a>
+            。
+          </p>
+        </section>
+
+        <section>
+          <h2>5. 你的選擇</h2>
           <ul>
             <li>在履歷產生器按「清空表單」，或清除瀏覽器的網站資料，即可刪除儲存在你裝置上的履歷草稿。</li>
             <li>你可以透過瀏覽器設定封鎖或刪除 Cookie，但部分廣告功能可能因此無法正常顯示。</li>
@@ -98,12 +110,12 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2>5. 政策更新</h2>
+          <h2>6. 政策更新</h2>
           <p className="mt-3">本網站可能因服務調整而更新本政策，更新後會修改本頁上方的「最後更新」日期。</p>
         </section>
 
         <section>
-          <h2>6. 聯絡我們</h2>
+          <h2>7. 聯絡我們</h2>
           <p className="mt-3">
             如果你對本政策或資料處理方式有任何疑問，歡迎來信：
             <a href={`mailto:${CONTACT_EMAIL}`} className="text-accent underline underline-offset-4">

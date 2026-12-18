@@ -5,6 +5,7 @@
  */
 import type { Metadata } from "next";
 import { Geist_Mono, Instrument_Serif, Noto_Sans_TC } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import AdSenseScript from "@/components/ads/AdSenseScript";
@@ -50,6 +51,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteFooter />
         {/* Google AdSense 主程式：只有設定 NEXT_PUBLIC_ADSENSE_CLIENT 時才會載入（見 lib/ads.ts） */}
         <AdSenseScript />
+        {/*
+          Vercel Web Analytics：自動記錄每一頁的瀏覽次數（含 App Router 的換頁）。
+          只在部署到 Vercel 後才會送出資料，本地開發（npm run dev）不會記錄。
+          另需在 Vercel 專案的 Analytics 頁籤按「Enable」才會開始收集。
+        */}
+        <Analytics />
       </body>
     </html>
   );
