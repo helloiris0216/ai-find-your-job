@@ -45,12 +45,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="zh-Hant"
       className={`${notoSansTC.variable} ${instrumentSerif.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        {/* Google AdSense 主程式：放在每一頁的 <head>，供 AdSense 驗證網站與放送廣告（見 lib/ads.ts） */}
+        <AdSenseScript />
+      </head>
       <body className="flex min-h-full flex-col font-sans">
         <SiteHeader />
         <div className="flex flex-1 flex-col">{children}</div>
         <SiteFooter />
-        {/* Google AdSense 主程式：只有設定 NEXT_PUBLIC_ADSENSE_CLIENT 時才會載入（見 lib/ads.ts） */}
-        <AdSenseScript />
         {/*
           Vercel Web Analytics：自動記錄每一頁的瀏覽次數（含 App Router 的換頁）。
           只在部署到 Vercel 後才會送出資料，本地開發（npm run dev）不會記錄。
