@@ -1,26 +1,79 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/*
+ * 全站設計系統（Tailwind v4：在 @theme 裡定義的變數會自動變成 class，例如 bg-paper、text-ink、bg-accent）
+ *
+ * 風格：米白紙感底色 + 深墨色文字 + 一個橘色強調色，輔以淡紫、淡綠做區塊點綴。
+ */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-paper: #f5f2ec; /* 頁面底色（米白） */
+  --color-paper-deep: #ebe6dc; /* 稍深的米色，用於區塊底色 */
+  --color-ink: #15131c; /* 主要文字／深色區塊 */
+  --color-ink-soft: #57535f; /* 次要文字 */
+  --color-line: #d9d3c7; /* 邊框線 */
+  --color-accent: #ff5b2e; /* 強調色（按鈕、重點字） */
+  --color-accent-soft: #ffe3d8; /* 淡橘 */
+  --color-lilac: #ddd7ff; /* 淡紫 */
+  --color-mint: #d3eedf; /* 淡綠 */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-noto-sans-tc), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* 細格線背景（Hero 區使用），往下漸淡 */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(21 19 28 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(21 19 28 / 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+}
+
+/* 進場動畫：元素由下往上淡入 */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* 打字中的三個點 */
+@keyframes blink {
+  0%,
+  80%,
+  100% {
+    opacity: 0.2;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+.typing-dot {
+  animation: blink 1.2s infinite both;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .typing-dot {
+    animation: none;
+  }
 }
