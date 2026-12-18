@@ -30,9 +30,8 @@ import {
   type InterviewResponse,
   type Turn,
 } from "@/lib/interview";
-
-// 使用的 OpenAI 模型：可在 .env.local 設定 OPENAI_MODEL 覆蓋，沒設定就用 gpt-5.4-mini
-const MODEL = process.env.OPENAI_MODEL || "gpt-5.4-mini";
+// 使用的 OpenAI 模型：可在 .env.local 設定 OPENAI_MODEL 覆蓋（見 lib/openai.ts）
+import { MODEL } from "@/lib/openai";
 
 /** 回傳 400 錯誤（前端送來的資料有問題時使用），前端會把 error 文字直接顯示給使用者 */
 function badRequest(error: string) {
