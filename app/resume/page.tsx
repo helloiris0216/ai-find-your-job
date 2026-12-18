@@ -155,10 +155,10 @@ export default function ResumePage() {
           <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
             回答幾個問題，
             <br />
-            <span className="font-serif text-[1.1em] font-normal italic text-ink-soft">get three résumés.</span>
+            <span className="font-serif text-[1.1em] font-normal italic text-ink-soft">pick your style.</span>
           </h1>
           <p className="mt-4 max-w-xl leading-8 text-ink-soft">
-            依照下方題目填寫，AI 會幫你寫好個人簡介、把工作內容整理成成果條列，並產生三種風格的 A4 履歷。
+            依照下方題目填寫，AI 會幫你寫好個人簡介、把工作內容整理成成果條列，並套用成不同風格的 A4 履歷，挑一個最適合你的。
             標示 <span className="text-accent">*</span> 的為必填，其他都可以略過。
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
@@ -301,7 +301,7 @@ export default function ResumePage() {
             disabled={loading}
             className="group inline-flex items-center gap-2 rounded-full bg-accent px-7 py-4 text-[15px] font-medium text-white shadow-[0_12px_30px_-10px_rgb(255_91_46/0.7)] transition-all hover:-translate-y-0.5 hover:bg-ink disabled:pointer-events-none disabled:opacity-60"
           >
-            {loading ? "AI 撰寫中，約需 10–20 秒…" : "產生三種履歷"}
+            {loading ? "AI 撰寫中，約需 10–20 秒…" : "產生不同風格履歷"}
             {!loading && <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>}
           </button>
         </div>
@@ -337,8 +337,8 @@ function ResultView({
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">Your résumés</p>
-            <h1 className="mt-2 text-3xl font-bold tracking-tight">你的三份履歷完成了</h1>
-            <p className="mt-2 text-ink-soft">選一個風格，確認內容後就能列印或存成 PDF。</p>
+            <h1 className="mt-2 text-3xl font-bold tracking-tight">你的履歷完成了</h1>
+            <p className="mt-2 text-ink-soft">同一份內容，提供不同風格的版型。選一個風格，確認內容後就能列印或存成 PDF。</p>
           </div>
           <div className="flex gap-3">
             <button onClick={onBack} className="rounded-full border border-line bg-white px-5 py-2.5 text-sm hover:border-ink">

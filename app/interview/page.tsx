@@ -1,5 +1,5 @@
 /**
- * 面試頁（/interview）：AI 面試模擬器的服務本體
+ * 面試頁（/interview）：模擬面試服務的本體
  *
  * "use client" 表示這是 Client Component，會在瀏覽器執行，
  * 才能使用 useState、事件處理（點擊、輸入）等互動功能。

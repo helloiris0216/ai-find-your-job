@@ -9,7 +9,7 @@ export default function SiteFooter() {
         <div className="max-w-sm">
           <Logo inverted />
           <p className="mt-4 text-sm leading-7 text-paper/60">
-            從履歷到面試，一站準備好。回答幾個問題產生三種風格的 A4 履歷，再和 AI 面試官來一場依職缺出題、即時追問的模擬面試。
+            準備好履歷、練好面試，理想工作職日可待。回答幾個問題，產生不同風格的 A4 履歷，再和 AI 面試官來一場依職缺出題、即時追問的模擬面試。
           </p>
         </div>
 
@@ -34,7 +34,7 @@ export default function SiteFooter() {
 
       <div className="border-t border-paper/10">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-6 text-xs text-paper/40 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 AI Find Your Job</p>
+          <p>© 2026 職日可待 AI Find Your Job</p>
           <p>AI 產生的回饋僅供練習參考，不代表任何企業的實際錄取標準。</p>
         </div>
       </div>

@@ -31,8 +31,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AI Find Your Job — AI 面試模擬器",
-  description: "貼上職缺描述，AI 面試官依職缺出題、即時追問，結束後給你量化評分與逐題建議。",
+  // 品牌名「職日可待」：「指日可待」的諧音，代表理想的工作就快到手
+  title: "職日可待｜AI 履歷產生器 × 模擬面試",
+  description:
+    "準備好履歷、練好面試，理想工作職日可待。回答幾個問題產生不同風格的 A4 履歷，再和 AI 面試官來一場依職缺出題、即時追問的模擬面試。",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
