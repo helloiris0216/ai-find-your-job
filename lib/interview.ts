@@ -42,12 +42,36 @@ export type QuestionFeedback = {
   followUp: FollowUpFeedback | null; // 這題有被追問時才有值
 };
 
+/**
+ * 能力分析的六個維度（固定清單，模型不能自己新增或改名）
+ * key 用於 API 的 JSON 欄位；label / description 用於畫面與給模型的評分說明。
+ */
+export const ABILITIES = [
+  { key: "knowledge", label: "專業知識", description: "對職務所需技能、工具與領域知識的掌握程度" },
+  { key: "problemSolving", label: "問題解決", description: "分析問題、找出原因並提出可行解法的能力" },
+  { key: "communication", label: "溝通表達", description: "回答是否清楚易懂、用詞精準，能讓對方快速理解" },
+  { key: "structure", label: "邏輯結構", description: "回答是否有條理，例如先講結論、再依序說明背景、行動與結果" },
+  { key: "evidence", label: "具體佐證", description: "是否用實際案例、數據或成果支持自己的說法" },
+  { key: "fit", label: "職務匹配", description: "經歷與能力和這份職缺需求的契合程度" },
+] as const;
+
+export type AbilityKey = (typeof ABILITIES)[number]["key"];
+
+/** 單一能力維度的分析結果 */
+export type Ability = {
+  key: AbilityKey;
+  label: string; // 顯示名稱，例如「專業知識」
+  score: number; // 0–100
+  comment: string; // 一句話說明為什麼是這個分數
+};
+
 /** 面試結束時的整體評分 */
 export type Evaluation = {
   overallScore: number; // 總分 0–100
   summary: string; // 整體總結
   strengths: string[]; // 表現亮點
   improvements: string[]; // 改進建議
+  abilities: Ability[]; // 能力分析（固定六個維度，順序同 ABILITIES）
   questionFeedback: QuestionFeedback[]; // 逐題回饋（每道主問題一筆）
 };
 

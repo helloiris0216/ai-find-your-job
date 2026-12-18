@@ -20,11 +20,13 @@
  */
 import OpenAI from "openai";
 import {
+  ABILITIES,
   DEFAULT_QUESTION_COUNT,
   MAX_ANSWER_LENGTH,
   MAX_JOB_DESCRIPTION_LENGTH,
   MAX_QUESTION_COUNT,
   MIN_QUESTION_COUNT,
+  type AbilityKey,
   type Evaluation,
   type InterviewAction,
   type InterviewResponse,
@@ -158,6 +160,9 @@ ${actions.map((a) => `- ${actionDocs[a]}`).join("\n")}
   - summary：整體表現總結。
   - strengths：表現好的地方（條列）。
   - improvements：具體、可執行的改進建議（條列）。
+  - abilities：依整場面試的所有回答（含追問），為以下六個能力維度各打一個 0–100 的整數分數，並用一句話（30 字內）說明理由。
+    分數要有鑑別度：表現好與不足的維度應拉開差距，不要每項都給差不多的分數；回答中沒有展現的能力請給較低分並說明「回答中較少展現」。
+${ABILITIES.map((a) => `    - ${a.key}（${a.label}）：${a.description}`).join("\n")}
   - questionFeedback：剛好 ${asked} 筆，依序對應下方每一道主問題。追問不算獨立的題目。每筆包含：
     - question：題目。
     - score：這題的分數，0–100 的整數，和總分使用同一個尺度（例如 72），不是 10 分制。追問中的表現也要併入這題的分數。
@@ -200,12 +205,32 @@ function responseSchema(actions: InterviewAction[]) {
           {
             type: "object",
             additionalProperties: false,
-            required: ["overallScore", "summary", "strengths", "improvements", "questionFeedback"],
+            required: ["overallScore", "summary", "strengths", "improvements", "abilities", "questionFeedback"],
             properties: {
               overallScore: { type: "integer" },
               summary: { type: "string" },
               strengths: { type: "array", items: { type: "string" } },
               improvements: { type: "array", items: { type: "string" } },
+              // 能力分析：用「固定欄位名稱的物件」而不是陣列，strict 模式會保證六個維度一個都不少
+              abilities: {
+                type: "object",
+                additionalProperties: false,
+                required: ABILITIES.map((a) => a.key),
+                properties: Object.fromEntries(
+                  ABILITIES.map((a) => [
+                    a.key,
+                    {
+                      type: "object",
+                      additionalProperties: false,
+                      required: ["score", "comment"],
+                      properties: {
+                        score: { type: "integer", description: `${a.label}，0–100 分` },
+                        comment: { type: "string" },
+                      },
+                    },
+                  ]),
+                ),
+              },
               questionFeedback: {
                 type: "array",
                 items: {
@@ -248,17 +273,29 @@ function responseSchema(actions: InterviewAction[]) {
 const clamp = (n: number, min: number, max: number) =>
   Math.min(max, Math.max(min, Math.round(Number(n) || 0)));
 
+/** 模型回傳的評分格式：和 Evaluation 相同，只是 abilities 是「以維度 key 為欄位」的物件 */
+type RawEvaluation = Omit<Evaluation, "abilities"> & {
+  abilities: Record<AbilityKey, { score: number; comment: string }>;
+};
+
 /**
  * 整理模型給的評分，作為最後一道保險：
- * - 總分與每題分數都限制在 0–100（Schema 只能限定是整數，限制不了範圍）
+ * - 總分、每題分數、能力分數都限制在 0–100（Schema 只能限定是整數，限制不了範圍）
+ * - 能力分析轉成固定順序的陣列，並補上顯示名稱（名稱由程式決定，不用模型寫的）
  * - 逐題回饋只保留與主問題數量相同的筆數，並把題目文字換成實際問過的題目
  *   （避免模型把追問也當成一題，或改寫了題目內容）
  * - 追問回饋以實際對話為準：沒追問過的題目一律 null，有追問的題目換成實際的追問原文
  */
-function normalizeEvaluation(e: Evaluation, askedQuestions: AskedQuestion[]): Evaluation {
+function normalizeEvaluation(e: RawEvaluation, askedQuestions: AskedQuestion[]): Evaluation {
   return {
     ...e,
     overallScore: clamp(e.overallScore, 0, 100),
+    abilities: ABILITIES.map((a) => ({
+      key: a.key,
+      label: a.label,
+      score: clamp(e.abilities?.[a.key]?.score, 0, 100),
+      comment: e.abilities?.[a.key]?.comment?.trim() ?? "",
+    })),
     questionFeedback: e.questionFeedback.slice(0, askedQuestions.length).map((q, i) => {
       const asked = askedQuestions[i];
       return {
@@ -351,7 +388,7 @@ export async function POST(request: Request) {
     const parsed = JSON.parse(content) as {
       action: InterviewAction;
       message: string;
-      evaluation: Evaluation | null;
+      evaluation: RawEvaluation | null;
     };
 
     // 雙重保險：即使有 Schema，仍再確認動作合法、結束時一定有評分

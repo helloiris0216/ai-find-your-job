@@ -6,9 +6,9 @@ import Logo from "./Logo";
  * （錨點連結寫成 "/#..."，所以在其他頁面點擊也會回到首頁對應位置）
  */
 const NAV = [
-  { href: "/interview", label: "模擬面試" },
   { href: "/resume", label: "履歷產生器" },
-  { href: "/#features", label: "功能" },
+  { href: "/interview", label: "模擬面試" },
+  { href: "/#how", label: "使用流程" },
   { href: "/#faq", label: "常見問題" },
 ];
 

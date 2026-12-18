@@ -17,6 +17,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { AbilityMeters, QuestionScoreChart } from "@/components/interview/charts";
 import {
   DEFAULT_QUESTION_COUNT,
   MAX_ANSWER_LENGTH,
@@ -349,7 +350,7 @@ function ErrorText({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** 評分卡：顯示總分、總結、亮點／建議，以及逐題回饋 */
+/** 評分卡：顯示總分、總結、能力分析圖表、亮點／建議，以及逐題回饋 */
 function EvaluationCard({ evaluation }: { evaluation: Evaluation }) {
   return (
     <section className="animate-rise flex flex-col gap-8 rounded-3xl bg-white p-6 shadow-[0_30px_60px_-30px_rgb(21_19_28/0.3)] ring-1 ring-line sm:p-8">
@@ -361,6 +362,12 @@ function EvaluationCard({ evaluation }: { evaluation: Evaluation }) {
           <h2 className="mt-1 text-2xl font-bold">面試評分</h2>
           <p className="mt-2 leading-7 text-ink-soft">{evaluation.summary}</p>
         </div>
+      </div>
+
+      {/* 數據圖表：能力分析（六個維度）與逐題得分 */}
+      <div className="flex flex-col gap-10 border-y border-line py-8">
+        <AbilityMeters abilities={evaluation.abilities ?? []} />
+        <QuestionScoreChart questions={evaluation.questionFeedback} />
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
