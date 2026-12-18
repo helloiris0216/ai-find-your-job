@@ -18,6 +18,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AbilityMeters, QuestionScoreChart } from "@/components/interview/charts";
+import AdSlot from "@/components/ads/AdSlot";
 import {
   DEFAULT_QUESTION_COUNT,
   MAX_ANSWER_LENGTH,
@@ -45,10 +46,16 @@ export default function InterviewPage() {
   const [loading, setLoading] = useState(false); // 是否正在等 API 回應（用來鎖住按鈕、顯示「思考中」）
   const [error, setError] = useState<string | null>(null); // 要顯示給使用者的錯誤訊息
   const bottomRef = useRef<HTMLDivElement>(null); // 指向對話最底部的空 div，用來自動捲動
+  const resultRef = useRef<HTMLDivElement>(null); // 指向評分卡，面試結束時捲到這裡
 
-  // 有新訊息、載入狀態改變或出現評分時，自動捲到最底部，讓使用者看到最新內容
+  // 面試進行中：有新訊息或載入狀態改變時，自動捲到最底部，讓使用者看到最新內容
+  // 面試結束：捲到評分卡的開頭（而不是頁面最底部的廣告位），讓使用者先看到總分
   useEffect(() => {
     if (stage === "setup") return;
+    if (stage === "result") {
+      resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
     bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [history, loading, evaluation, stage]);
 
@@ -183,6 +190,9 @@ export default function InterviewPage() {
                 ),
               )}
             </ul>
+
+            {/* 廣告位：放在說明文字下方，不靠近表單與按鈕，避免誤點 */}
+            <AdSlot placement="interview-setup" className="mt-10 max-w-md" />
           </div>
 
           <form
@@ -325,7 +335,16 @@ export default function InterviewPage() {
           )}
 
           {/* 階段三：評分卡 */}
-          {stage === "result" && evaluation && <EvaluationCard evaluation={evaluation} />}
+          {stage === "result" && evaluation && (
+            <>
+              {/* scroll-mt：捲動時避開上方固定的頁首與進度列 */}
+              <div ref={resultRef} className="scroll-mt-36">
+                <EvaluationCard evaluation={evaluation} />
+              </div>
+              {/* 廣告位：放在整份報告之後，看完報告才會看到，不打斷閱讀 */}
+              <AdSlot placement="interview-result" className="mt-4" />
+            </>
+          )}
           <div ref={bottomRef} />
         </div>
       )}

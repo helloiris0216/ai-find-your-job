@@ -7,6 +7,7 @@ import type { Metadata } from "next";
 import { Geist_Mono, Instrument_Serif, Noto_Sans_TC } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import AdSenseScript from "@/components/ads/AdSenseScript";
 import "./globals.css";
 
 // 中文內文字型。中文字型檔很大，關閉 preload，讓瀏覽器依頁面用到的字分段下載
@@ -47,6 +48,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteHeader />
         <div className="flex flex-1 flex-col">{children}</div>
         <SiteFooter />
+        {/* Google AdSense 主程式：只有設定 NEXT_PUBLIC_ADSENSE_CLIENT 時才會載入（見 lib/ads.ts） */}
+        <AdSenseScript />
       </body>
     </html>
   );

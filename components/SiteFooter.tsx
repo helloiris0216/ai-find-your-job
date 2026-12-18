@@ -28,6 +28,7 @@ export default function SiteFooter() {
           <ul className="mt-4 space-y-3 text-sm">
             <li><Link href="/#report" className="text-paper/80 hover:text-accent">評分報告範例</Link></li>
             <li><Link href="/#faq" className="text-paper/80 hover:text-accent">常見問題</Link></li>
+            <li><Link href="/privacy" className="text-paper/80 hover:text-accent">隱私權政策</Link></li>
           </ul>
         </div>
       </div>
